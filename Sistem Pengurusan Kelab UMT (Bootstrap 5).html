@@ -154,12 +154,12 @@
 </head>
 <body>
 
-  <!-- ==================== HEADER ==================== -->
+   <!-- ==================== HEADER ==================== -->
   <header class="bg-white border-bottom sticky-top">
     <div class="container py-2">
-      <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
         <!-- Brand / Logo -->
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
           <div class="umt-logo-box shadow-sm">UMT</div>
           <div>
             <h1 class="h6 fw-semibold mb-0 text-dark">Sistem Pengurusan Kelab UMT</h1>
@@ -174,28 +174,44 @@
           </span>
         </div>
 
+        <!-- Mobile Hamburger Button -->
+        <button class="btn btn-outline-umt btn-sm d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavContainer" aria-controls="publicNavContainer" aria-expanded="false" aria-label="Toggle navigation">
+          ☰
+        </button>
+
         <!-- Public Nav (shown on Home & Login) -->
-        <div id="publicNavContainer" class="d-flex align-items-center gap-2">
-          <button id="navHomeBtn" type="button" onclick="showHomeView()" class="btn btn-sm btn-umt px-3">
-            Home
-          </button>
-          <button id="navLoginBtn" type="button" onclick="showLoginView()" class="btn btn-sm btn-light text-secondary px-3">
-            Login
-          </button>
+        <div id="publicNavContainer" class="collapse d-md-flex align-items-center gap-2 w-100 w-md-auto mt-2 mt-md-0" style="flex-basis: auto;">
+          <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 w-100">
+            <button id="navHomeBtn" type="button" onclick="showHomeView()" class="btn btn-sm btn-umt px-3">
+              Home
+            </button>
+            <button id="navLoginBtn" type="button" onclick="showLoginView()" class="btn btn-sm btn-light text-secondary px-3">
+              Login
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Role-Based Top Navigation Bar (shown when logged in) -->
     <nav id="topNavBar" class="d-none bg-light border-top">
-      <div class="container d-flex align-items-center justify-content-between gap-3 py-2 overflow-auto">
-        <div id="navTabsContainer" class="d-flex align-items-center gap-1 flex-nowrap"></div>
-        <button type="button" onclick="logout()" class="btn btn-sm btn-outline-danger text-nowrap">
-          Logout
-        </button>
+      <div class="container py-2">
+        <div class="d-flex d-md-none align-items-center justify-content-between">
+          <span class="small fw-semibold text-umt">Menu</span>
+          <button class="btn btn-outline-umt btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#roleMenuCollapse" aria-controls="roleMenuCollapse" aria-expanded="false" aria-label="Toggle role menu">
+            ☰
+          </button>
+        </div>
+        <div id="roleMenuCollapse" class="collapse d-md-flex align-items-md-center justify-content-md-between gap-2 mt-2 mt-md-0">
+          <div id="navTabsContainer" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-1 flex-nowrap"></div>
+          <button type="button" onclick="logout()" class="btn btn-sm btn-outline-danger text-nowrap mt-2 mt-md-0 w-100 w-md-auto">
+            Logout
+          </button>
+        </div>
       </div>
     </nav>
   </header>
+
 
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="container py-4 py-md-5 flex-grow-1">
