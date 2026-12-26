@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pengurusan Kelab UMT</title>
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --umt: #2E5A88;
+      --umt-dark: #224466;
+      --umt-soft: #EEF4FA;
+      --umt-border: #D5E1EE;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F5F7FA;
+      color: #1F2937;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Custom UMT Theme Colors for Bootstrap */
+    .bg-umt { background-color: var(--umt) !important; }
+    .bg-umt-soft { background-color: var(--umt-soft) !important; }
+    .text-umt { color: var(--umt) !important; }
+    .border-umt { border-color: var(--umt-border) !important; }
+
+    .btn-umt {
+      background-color: var(--umt);
+      border-color: var(--umt);
+      color: #fff;
+    }
+    .btn-umt:hover, .btn-umt:focus {
+      background-color: var(--umt-dark);
+      border-color: var(--umt-dark);
+      color: #fff;
+    }
+
+    .btn-outline-umt {
+      background-color: var(--umt-soft);
+      border-color: var(--umt-border);
+      color: var(--umt);
+    }
+    .btn-outline-umt:hover {
+      background-color: var(--umt);
+      border-color: var(--umt);
+      color: #fff;
+    }
+
+    .umt-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--umt);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-carousel-img {
+      height: 360px;
+      object-fit: cover;
+    }
+    @media (max-width: 576px) {
+      .hero-carousel-img {
+        height: 190px;
+      }
+      .carousel-caption-overlay {
+        position: static;
+        background: #1E3F60;
+        padding: 1rem 1rem 2.25rem;
+      }
+      .carousel-caption-overlay h2 {
+        font-size: 1.05rem;
+      }
+      .carousel-caption-overlay p {
+        font-size: 0.8rem;
+        line-height: 1.35;
+      }
+      #umtHeroCarousel .carousel-control-prev,
+      #umtHeroCarousel .carousel-control-next {
+        height: 190px;
+      }
+      #umtHeroCarousel .carousel-indicators {
+        margin-bottom: 0.5rem;
+      }
+      header .h6 {
+        font-size: 0.9rem;
+      }
+      .umt-logo-box {
+        width: 34px;
+        height: 34px;
+        font-size: 0.75rem;
+      }
+      #publicNavContainer .btn,
+      #topNavBar .btn {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        font-size: 0.8rem;
+      }
+      .table-responsive {
+        -webkit-overflow-scrolling: touch;
+      }
+      .table th,
+      .table td {
+        white-space: nowrap;
+        font-size: 0.85rem;
+      }
+    }
+
+    .carousel-caption-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.35), transparent);
+      padding: 2rem 1.75rem 1.5rem;
+      color: #fff;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white border-bottom sticky-top">
+    <div class="container py-2">
+      <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+        <!-- Brand / Logo -->
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+          <img src="umt-logo.png" alt="UMT Logo" class="shadow-sm" style="width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: #fff; padding: 2px;" />
+          <div>
+            <h1 class="h6 fw-semibold mb-0 text-dark">Sistem Pengurusan Kelab UMT</h1>
+            <small class="text-muted d-none d-sm-block">Universiti Malaysia Terengganu</small>
+          </div>
+        </div>
+
+        <!-- Active Role Badge (shown when logged in) -->
+        <div id="roleBadgeContainer" class="d-none">
+          <span class="badge rounded-pill bg-umt-soft text-umt border border-umt px-3 py-2 fw-medium">
+            Role: <span id="activeRoleLabel">MPP</span>
+          </span>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="publicHamburgerBtn" class="btn btn-outline-umt btn-sm d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavContainer" aria-controls="publicNavContainer" aria-expanded="false" aria-label="Toggle navigation">
+          &#9776;
+        </button>
+
+        <!-- Public Nav (shown on Home & Login) -->
+        <div id="publicNavContainer" class="collapse d-md-flex align-items-center gap-2 mt-2 mt-md-0">
+          <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2">
+            <button id="navHomeBtn" type="button" onclick="showHomeView()" class="btn btn-sm btn-umt px-3">
+              Home
+            </button>
+            <button id="navLoginBtn" type="button" onclick="showLoginView()" class="btn btn-sm btn-light text-secondary px-3">
+              Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role-Based Top Navigation Bar (shown when logged in) -->
+    <nav id="topNavBar" class="d-none bg-light border-top">
+      <div class="container py-2">
+        <div class="d-flex d-md-none align-items-center justify-content-between">
+          <span class="small fw-semibold text-umt">Menu</span>
+          <button class="btn btn-outline-umt btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#roleMenuCollapse" aria-controls="roleMenuCollapse" aria-expanded="false" aria-label="Toggle role menu">
+            &#9776;
+          </button>
+        </div>
+        <div id="roleMenuCollapse" class="collapse d-md-flex align-items-md-center justify-content-md-between gap-2 mt-2 mt-md-0">
+          <div id="navTabsContainer" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-1 flex-nowrap"></div>
+          <button type="button" onclick="logout()" class="btn btn-sm btn-outline-danger text-nowrap px-3 ms-md-auto flex-shrink-0 mt-2 mt-md-0 align-self-start align-self-md-center">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container py-4 py-md-5 flex-grow-1">
+
+    <!-- 0. PRE-LOGIN HOMEPAGE VIEW -->
+    <section id="homeView" class="fade-in">
+      <!-- Sliding Photo Carousel (Bootstrap Carousel) -->
+      <div class="card border shadow-sm rounded-4 overflow-hidden mb-5">
+        <div id="umtHeroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+          <div class="carousel-indicators mb-2">
+            <button type="button" data-bs-target="#umtHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+            <button type="button" data-bs-target="#umtHeroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#umtHeroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#umtHeroCarousel" data-bs-slide-to="3"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active position-relative">
+              <img src="beach.jpg" class="d-block w-100 hero-carousel-img" alt="UMT Coastal Campus" />
+              <div class="carousel-caption-overlay">
+                <span class="badge bg-umt mb-2">UMT Campus</span>
+                <h2 class="h3 fw-bold mb-1">South China Sea Coastal Campus</h2>
+                <p class="small mb-0 text-white-50">Where marine science, innovation, and student clubs thrive together at Universiti Malaysia Terengganu.</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+              <img src="comp.jpg" class="d-block w-100 hero-carousel-img" alt="Kelab Komputer UMT" />
+              <div class="carousel-caption-overlay">
+                <span class="badge bg-umt mb-2">Academic &amp; Tech</span>
+                <h2 class="h3 fw-bold mb-1">Kelab Komputer UMT &amp; Hackathons</h2>
+                <p class="small mb-0 text-white-50">Student-led software sprints, robotics showcases, and collaborative research initiatives.</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+              <img src="kayak.jpg" class="d-block w-100 hero-carousel-img" alt="Marine Sports Club" />
+              <div class="carousel-caption-overlay">
+                <span class="badge bg-umt mb-2">Sports &amp; Outdoors</span>
+                <h2 class="h3 fw-bold mb-1">Marine Sports &amp; Kayaking Club</h2>
+                <p class="small mb-0 text-white-50">Coastal expeditions, water safety training, and inter-varsity athletic spirit.</p>
+              </div>
+            </div>
+            <div class="carousel-item position-relative">
+              <img src="art.jpg" class="d-block w-100 hero-carousel-img" alt="Arts and Culture" />
+              <div class="carousel-caption-overlay">
+                <span class="badge bg-umt mb-2">Arts &amp; Culture</span>
+                <h2 class="h3 fw-bold mb-1">Persatuan Seni, Budaya &amp; Sukarelawan</h2>
+                <p class="small mb-0 text-white-50">Celebrating heritage performances, creative media, and turtle conservation volunteering.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#umtHeroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#umtHeroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+        <div class="card-body d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 px-3 px-sm-4 py-3 bg-white">
+          <p class="mb-0 small text-muted">Explore student communities or sign in to manage your club activities.</p>
+          <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-sm-auto" style="max-width: 100%;">
+            <button type="button" onclick="showLoginView()" class="btn btn-umt px-4">Portal Login</button>
+            <a href="#club-highlights" class="btn btn-outline-umt px-4">Explore Clubs</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Card Club Highlights Strip -->
+      <div id="club-highlights">
+        <div class="mb-3">
+          <h3 class="h5 fw-bold mb-1">Student Club Highlights</h3>
+          <p class="small text-muted mb-0">Discover active communities across UMT.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border shadow-sm rounded-3">
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <span class="badge bg-umt-soft text-umt mb-3">Academic &amp; Tech</span>
+                  <h4 class="h6 fw-semibold">Kelab Komputer &amp; Innovation</h4>
+                  <p class="small text-muted">Hackathons, coding bootcamps, marine data projects, and peer tech workshops.</p>
+                </div>
+                <button type="button" onclick="openHighlightModal('Academic & Tech', 'Kelab Komputer UMT & Marine Tech Society host weekly coding labs, AI study groups, and annual hackathons.')" class="btn btn-link text-umt p-0 text-start text-decoration-none small fw-medium">
+                  Learn more &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border shadow-sm rounded-3">
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <span class="badge bg-umt-soft text-umt mb-3">Sports &amp; Outdoors</span>
+                  <h4 class="h6 fw-semibold">Kayaking, Sailing &amp; Campus Sports</h4>
+                  <p class="small text-muted">Coastal sea kayaking, inter-faculty tournaments, and endurance training by the beach.</p>
+                </div>
+                <button type="button" onclick="openHighlightModal('Sports & Outdoors', 'Take advantage of UMT’s beachfront location with certified kayaking, sailing, and varsity sports clubs.')" class="btn btn-link text-umt p-0 text-start text-decoration-none small fw-medium">
+                  Learn more &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border shadow-sm rounded-3">
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <span class="badge bg-umt-soft text-umt mb-3">Arts &amp; Culture</span>
+                  <h4 class="h6 fw-semibold">Seni, Budaya &amp; Volunteerism</h4>
+                  <p class="small text-muted">Traditional Terengganu performances, photography collectives, and coastal conservation drives.</p>
+                </div>
+                <button type="button" onclick="openHighlightModal('Arts & Culture', 'Persatuan Seni & Budaya and Kelab Sukarelawan Siswa organize cultural festivals and community outreach.')" class="btn btn-link text-umt p-0 text-start text-decoration-none small fw-medium">
+                  Learn more &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. LOGIN VIEW -->
+    <section id="loginView" class="d-none fade-in">
+      <div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+          <div class="card border shadow-sm rounded-4 p-4 p-sm-5">
+            <div class="text-center mb-4">
+              <img src="umt-logo.png" alt="UMT Logo" class="mx-auto mb-3 d-block" style="width: 64px; height: 64px; object-fit: contain;" />
+              <h2 class="h4 fw-bold mb-1">Login</h2>
+              <p class="small text-muted mb-0">Enter your UMT ID and password to continue</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+              <div class="mb-3">
+                <label for="umtId" class="form-label small fw-medium">UMT ID</label>
+                <input id="umtId" type="text" class="form-control" placeholder="e.g. S12345" />
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label small fw-medium">Password</label>
+                <input id="password" type="password" class="form-control" placeholder="••••••••" />
+              </div>
+              <div id="loginError" class="d-none alert alert-danger py-2 px-3 small">
+                Please enter both UMT ID and Password, or use a quick role link below.
+              </div>
+              <button type="submit" class="btn btn-umt w-100 py-2 fw-medium">Login</button>
+            </form>
+
+            <hr class="my-4" />
+            <div class="text-center">
+              <p class="text-uppercase text-muted fw-semibold mb-2" style="font-size: 0.7rem; letter-spacing: 0.05em;">Quick Portal Access</p>
+              <div class="d-flex flex-column gap-1">
+                <button type="button" onclick="loginAs('MPP')" class="btn btn-link text-umt btn-sm text-decoration-none fw-medium">Login as MPP</button>
+                <button type="button" onclick="loginAs('Club President')" class="btn btn-link text-umt btn-sm text-decoration-none fw-medium">Login as Club President</button>
+                <button type="button" onclick="loginAs('Club Member')" class="btn btn-link text-umt btn-sm text-decoration-none fw-medium">Login as Club Member</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DYNAMIC DASHBOARD CONTAINER -->
+    <section id="dashboardView" class="d-none fade-in"></section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-top mt-auto py-3">
+    <div class="container text-center text-sm-start">
+      <small class="text-muted">Universiti Malaysia Terengganu | Sistem Pengurusan Kelab UMT</small>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOTSTRAP MODAL ==================== -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-semibold" id="modalTitle">Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small text-muted" id="modalBody"></div>
+        <div class="modal-footer border-top-0 pt-0">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOTSTRAP TOAST CONTAINER ==================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- Application State ----------
+    const state = {
+      role: null,
+      activeTab: null,
+
+      clubs: [
+        { id: 1, name: 'Kelab Komputer UMT', advisor: 'Dr. Ahmad Faiz', status: 'Pending' },
+        { id: 2, name: 'Persatuan Seni & Budaya', advisor: 'Pn. Noraini Yusof', status: 'Pending' },
+        { id: 3, name: 'Kelab Sukarelawan Siswa', advisor: 'En. Hakim Rashid', status: 'Verified' }
+      ],
+
+      clubProfile: {
+        name: 'Kelab Komputer UMT',
+        mission: 'To empower students in software engineering, innovation, and collaborative tech projects.',
+        advisor: 'Dr. Ahmad Faiz bin Hassan'
+      },
+
+      registrations: [
+        { id: 1, member: 'Aina Sofea', matric: 'S78210', activity: 'UMT Tech Hackathon 2027', status: 'Pending', date: '12 Jan 2027' },
+        { id: 2, member: 'Muhammad Danial', matric: 'S78451', activity: 'Web Design Workshop', status: 'Active', date: '10 Jan 2027' },
+        { id: 3, member: 'Nurul Huda', matric: 'S79012', activity: 'Cybersecurity Intro Talk', status: 'Pending', date: '14 Jan 2027' }
+      ],
+
+      events: [
+        { id: 1, title: 'UMT Tech Hackathon 2027', date: '2027-01-28', venue: 'Dewan Sultan Mizan', fee: 'RM 15.00', status: 'Open' },
+        { id: 2, title: 'Web Design Workshop', date: '2027-02-05', venue: 'Makmal Komputer 2', fee: 'Free', status: 'Open' },
+        { id: 3, title: 'Annual General Meeting', date: '2027-02-18', venue: 'Auditorium FSKM', fee: 'Free', status: 'Open' }
+      ],
+
+      payments: [
+        { id: 1, member: 'Aina Sofea', activity: 'UMT Tech Hackathon 2027', amount: 'RM 15.00', receipt: 'receipt_aina_01.pdf', status: 'Pending' },
+        { id: 2, member: 'Faris Iskandar', activity: 'UMT Tech Hackathon 2027', amount: 'RM 15.00', receipt: 'receipt_faris_02.png', status: 'Verified' },
+        { id: 3, member: 'Siti Balqis', activity: 'Coding Bootcamp', amount: 'RM 20.00', receipt: 'receipt_balqis_03.jpg', status: 'Pending' }
+      ],
+
+      feedbacks: [
+        { id: 1, member: 'Muhammad Danial', event: 'Web Design Workshop', comment: 'Very clear explanation and hands-on practice. Would love a part 2!', status: 'Pending' },
+        { id: 2, member: 'Nurul Huda', event: 'Cybersecurity Intro Talk', comment: 'Great speaker and useful real-world examples.', status: 'Reviewed' }
+      ],
+
+      directory: [
+        { name: 'Muhammad Danial', club: 'Kelab Komputer UMT', position: 'Vice President', contact: 'danial@umt.edu.my' },
+        { name: 'Aina Sofea', club: 'Kelab Komputer UMT', position: 'Secretary', contact: 'aina.s@umt.edu.my' },
+        { name: 'Faris Iskandar', club: 'Kelab Komputer UMT', position: 'Treasurer', contact: 'faris@umt.edu.my' },
+        { name: 'Nurul Huda', club: 'Kelab Komputer UMT', position: 'Member', contact: 'nurul.h@umt.edu.my' }
+      ],
+
+      memberActivities: [
+        { id: 1, activity: 'UMT Tech Hackathon 2027', date: '28 Jan 2027', status: 'Open' },
+        { id: 2, activity: 'Web Design Workshop', date: '05 Feb 2027', status: 'Open' },
+        { id: 3, activity: 'Cybersecurity Intro Talk', date: '14 Jan 2027', status: 'Registered' }
+      ],
+
+      memberFeeBalance: 15.00,
+      memberFeeStatus: 'Unpaid'
+    };
+
+    const roleTabs = {
+      'MPP': [
+        { id: 'club-approvals', label: 'Club Approvals' },
+        { id: 'global-reports', label: 'Global Reports' }
+      ],
+      'Club President': [
+        { id: 'manage-club', label: 'Manage Club' },
+        { id: 'registration', label: 'Registration' },
+        { id: 'events-activity', label: 'Events & Activity' },
+        { id: 'attendance-payment', label: 'Attendance & Payment' },
+        { id: 'president-feedback', label: 'Feedback' }
+      ],
+      'Club Member': [
+        { id: 'member-directory', label: 'Member Directory' },
+        { id: 'activities', label: 'Activities' },
+        { id: 'payments', label: 'Payments' },
+        { id: 'member-feedback', label: 'Feedback' }
+      ]
+    };
+
+    // ---------- Helpers ----------
+    let bsModal;
+    function openModal(title, htmlContent) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      if (!bsModal) bsModal = new bootstrap.Modal(document.getElementById('detailModal'));
+      bsModal.show();
+    }
+
+    function openHighlightModal(category, description) {
+      openModal(
+        category,
+        `<p>${description}</p><p class="mb-0 text-secondary">Sign in with your UMT ID to join activities, view directories, or manage club approvals.</p>`
+      );
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const bgClass = type === 'error' ? 'text-bg-danger' : type === 'info' ? 'bg-umt text-white' : 'text-bg-success';
+      const el = document.createElement('div');
+      el.className = `toast align-items-center ${bgClass} border-0`;
+      el.setAttribute('role', 'alert');
+      el.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>`;
+      container.appendChild(el);
+      const toast = new bootstrap.Toast(el, { delay: 2800 });
+      toast.show();
+      el.addEventListener('hidden.bs.toast', () => el.remove());
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Approved': 'bg-success-subtle text-success border-success-subtle',
+        'Verified': 'bg-success-subtle text-success border-success-subtle',
+        'Active': 'bg-success-subtle text-success border-success-subtle',
+        'Paid': 'bg-success-subtle text-success border-success-subtle',
+        'Registered': 'bg-umt-soft text-umt border-umt',
+        'Reviewed': 'bg-umt-soft text-umt border-umt',
+        'Open': 'bg-info-subtle text-info-emphasis border-info-subtle',
+        'Pending': 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
+        'Unpaid': 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
+        'Rejected': 'bg-danger-subtle text-danger border-danger-subtle'
+      };
+      return `<span class="badge rounded-pill border fw-medium ${map[status] || 'bg-light text-dark'}">${status}</span>`;
+    }
+
+    // ---------- Navigation ----------
+    function showHomeView() {
+      document.getElementById('homeView').classList.remove('d-none');
+      document.getElementById('loginView').classList.add('d-none');
+      document.getElementById('dashboardView').classList.add('d-none');
+      document.getElementById('topNavBar').classList.add('d-none');
+      document.getElementById('roleBadgeContainer').classList.add('d-none');
+      document.getElementById('publicNavContainer').classList.remove('d-none', 'd-md-none');
+      document.getElementById('publicNavContainer').classList.add('d-md-flex');
+      document.getElementById('publicHamburgerBtn').classList.remove('d-none');
+      document.getElementById('navHomeBtn').className = 'btn btn-sm btn-umt px-3';
+      document.getElementById('navLoginBtn').className = 'btn btn-sm btn-light text-secondary px-3';
+    }
+
+    function showLoginView() {
+      document.getElementById('homeView').classList.add('d-none');
+      document.getElementById('loginView').classList.remove('d-none');
+      document.getElementById('dashboardView').classList.add('d-none');
+      document.getElementById('topNavBar').classList.add('d-none');
+      document.getElementById('roleBadgeContainer').classList.add('d-none');
+      document.getElementById('publicNavContainer').classList.remove('d-none', 'd-md-none');
+      document.getElementById('publicNavContainer').classList.add('d-md-flex');
+      document.getElementById('publicHamburgerBtn').classList.remove('d-none');
+      document.getElementById('navLoginBtn').className = 'btn btn-sm btn-umt px-3';
+      document.getElementById('navHomeBtn').className = 'btn btn-sm btn-light text-secondary px-3';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('umtId').value.trim();
+      const pw = document.getElementById('password').value.trim();
+      const err = document.getElementById('loginError');
+      if (!id || !pw) {
+        err.classList.remove('d-none');
+        return;
+      }
+      err.classList.add('d-none');
+      const upper = id.toUpperCase();
+      if (upper.startsWith('MPP')) loginAs('MPP');
+      else if (upper.startsWith('P')) loginAs('Club President');
+      else loginAs('Club Member');
+    }
+
+    function loginAs(role) {
+      state.role = role;
+      state.activeTab = roleTabs[role][0].id;
+      document.getElementById('homeView').classList.add('d-none');
+      document.getElementById('loginView').classList.add('d-none');
+      document.getElementById('publicNavContainer').classList.add('d-none', 'd-md-none');
+      document.getElementById('publicNavContainer').classList.remove('d-md-flex', 'show');
+      document.getElementById('publicHamburgerBtn').classList.add('d-none');
+      document.getElementById('dashboardView').classList.remove('d-none');
+      document.getElementById('topNavBar').classList.remove('d-none');
+      document.getElementById('roleBadgeContainer').classList.remove('d-none');
+      document.getElementById('activeRoleLabel').textContent = role;
+
+      renderNavTabs();
+      renderActiveView();
+      showToast(`Logged in as ${role}`, 'info');
+    }
+
+    function logout() {
+      state.role = null;
+      state.activeTab = null;
+      document.getElementById('loginForm').reset();
+      showHomeView();
+      showToast('You have been logged out.', 'info');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      renderNavTabs();
+      renderActiveView();
+    }
+
+    function renderNavTabs() {
+      const container = document.getElementById('navTabsContainer');
+      const tabs = roleTabs[state.role] || [];
+      container.innerHTML = tabs
+        .map(tab => {
+          const active = tab.id === state.activeTab;
+          const cls = active ? 'btn-umt' : 'btn-light text-secondary';
+          return `<button type="button" onclick="switchTab('${tab.id}')" class="btn btn-sm ${cls} text-nowrap px-3">${tab.label}</button>`;
+        })
+        .join('');
+    }
+
+    function renderActiveView() {
+      const container = document.getElementById('dashboardView');
+      switch (state.activeTab) {
+        case 'club-approvals': container.innerHTML = renderMPPClubApprovals(); break;
+        case 'global-reports': container.innerHTML = renderMPPGlobalReports(); break;
+        case 'manage-club': container.innerHTML = renderPresidentManageClub(); break;
+        case 'registration': container.innerHTML = renderPresidentRegistration(); break;
+        case 'events-activity': container.innerHTML = renderPresidentEvents(); break;
+        case 'attendance-payment': container.innerHTML = renderPresidentPayments(); break;
+        case 'president-feedback': container.innerHTML = renderPresidentFeedback(); break;
+        case 'member-directory': container.innerHTML = renderMemberDirectory(); break;
+        case 'activities': container.innerHTML = renderMemberActivities(); break;
+        case 'payments': container.innerHTML = renderMemberPayments(); break;
+        case 'member-feedback': container.innerHTML = renderMemberFeedback(); break;
+      }
+    }
+
+    // ---------- MPP Views ----------
+    function renderMPPClubApprovals() {
+      const rows = state.clubs.map(club => `
+        <tr>
+          <td class="fw-medium">${club.name}</td>
+          <td class="text-muted">${club.advisor}</td>
+          <td>${statusBadge(club.status)}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button onclick="updateClubStatus(${club.id}, 'Verified')" class="btn btn-sm btn-outline-umt">Verify</button>
+              <button onclick="updateClubStatus(${club.id}, 'Approved')" class="btn btn-sm btn-umt">Approve</button>
+            </div>
+          </td>
+        </tr>`).join('');
+
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Club Approvals</h2>
+          <p class="small text-muted mb-0">Review pending club registrations to verify details and approve new clubs.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr><th>Club Name</th><th>Advisor</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function updateClubStatus(id, status) {
+      const club = state.clubs.find(c => c.id === id);
+      if (!club) return;
+      club.status = status;
+      renderActiveView();
+      showToast(`${club.name} marked as ${status}.`);
+    }
+
+    function renderMPPGlobalReports() {
+      const approvedCount = state.clubs.filter(c => c.status === 'Approved').length;
+      return `
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Global Reports</h2>
+            <p class="small text-muted mb-0">Live summary metrics across all registered UMT clubs and activities.</p>
+          </div>
+          <button onclick="showToast('Global report CSV download started.', 'info')" class="btn btn-umt">Export Global Report</button>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-4"><div class="card border shadow-sm rounded-3 p-4"><div class="small text-muted fw-medium">Total Clubs</div><div class="display-6 fw-bold text-umt my-1">${72 + approvedCount}</div><small class="text-muted">Active across UMT campus</small></div></div>
+          <div class="col-sm-4"><div class="card border shadow-sm rounded-3 p-4"><div class="small text-muted fw-medium">Total Members</div><div class="display-6 fw-bold text-umt my-1">4,280</div><small class="text-muted">Registered student members</small></div></div>
+          <div class="col-sm-4"><div class="card border shadow-sm rounded-3 p-4"><div class="small text-muted fw-medium">Active Events</div><div class="display-6 fw-bold text-umt my-1">${state.events.length + 27}</div><small class="text-muted">Upcoming &amp; ongoing programmes</small></div></div>
+        </div>`;
+    }
+
+    // ---------- Club President Views ----------
+    function renderPresidentManageClub() {
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Manage Club Details</h2>
+          <p class="small text-muted mb-0">Update core club information to keep your MPP verification record up to date.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 p-4" style="max-width: 680px;">
+          <form onsubmit="saveClubDetails(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Club Name</label>
+              <input id="clubNameInput" type="text" class="form-control" value="${state.clubProfile.name}" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Mission</label>
+              <textarea id="clubMissionInput" rows="4" class="form-control" required>${state.clubProfile.mission}</textarea>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-medium">Advisor</label>
+              <input id="clubAdvisorInput" type="text" class="form-control" value="${state.clubProfile.advisor}" required />
+            </div>
+            <button type="submit" class="btn btn-umt px-4">Save &amp; Verify</button>
+          </form>
+        </div>`;
+    }
+
+    function saveClubDetails(e) {
+      e.preventDefault();
+      state.clubProfile.name = document.getElementById('clubNameInput').value.trim();
+      state.clubProfile.mission = document.getElementById('clubMissionInput').value.trim();
+      state.clubProfile.advisor = document.getElementById('clubAdvisorInput').value.trim();
+      showToast('Club details saved and submitted for verification.');
+    }
+
+    function renderPresidentRegistration(query = '') {
+      const filtered = state.registrations.filter(r =>
+        r.member.toLowerCase().includes(query.toLowerCase()) ||
+        r.activity.toLowerCase().includes(query.toLowerCase()) ||
+        r.status.toLowerCase().includes(query.toLowerCase())
+      );
+      const rows = filtered.length ? filtered.map(r => `
+        <tr>
+          <td class="fw-medium">${r.member}</td>
+          <td class="text-muted">${r.activity}</td>
+          <td>${statusBadge(r.status)}</td>
+          <td><button onclick="viewRegistrationDetail(${r.id})" class="btn btn-sm btn-outline-umt">View</button></td>
+        </tr>`).join('') : `<tr><td colspan="4" class="text-center py-4 text-muted">No matching applications found.</td></tr>`;
+
+      return `
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Member &amp; Activity Overview</h2>
+            <p class="small text-muted mb-0">Search and review student membership and activity registrations.</p>
+          </div>
+          <input type="text" class="form-control form-control-sm" style="max-width: 260px;" placeholder="Search member or activity..." value="${query}" oninput="filterRegistrations(this.value)" />
+        </div>
+        <div class="card border shadow-sm rounded-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr><th>Member</th><th>Activity</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function filterRegistrations(q) {
+      document.getElementById('dashboardView').innerHTML = renderPresidentRegistration(q);
+      const input = document.querySelector('#dashboardView input[type="text"]');
+      if (input) { input.focus(); input.setSelectionRange(q.length, q.length); }
+    }
+
+    function viewRegistrationDetail(id) {
+      const r = state.registrations.find(i => i.id === id);
+      if (!r) return;
+      openModal('Registration Details', `
+        <div class="d-flex justify-content-between border-bottom py-2"><span>Member:</span><strong class="text-dark">${r.member}</strong></div>
+        <div class="d-flex justify-content-between border-bottom py-2"><span>Matric No:</span><strong class="text-dark">${r.matric}</strong></div>
+        <div class="d-flex justify-content-between border-bottom py-2"><span>Activity:</span><strong class="text-dark">${r.activity}</strong></div>
+        <div class="d-flex justify-content-between border-bottom py-2"><span>Date Applied:</span><strong class="text-dark">${r.date}</strong></div>
+        <div class="d-flex justify-content-between py-2 align-items-center"><span>Status:</span>${statusBadge(r.status)}</div>`);
+    }
+
+    function renderPresidentEvents() {
+      const rows = state.events.map(ev => `
+        <tr>
+          <td class="fw-medium">${ev.title}</td>
+          <td class="text-muted">${ev.date}</td>
+          <td class="text-muted">${ev.venue}</td>
+          <td class="text-muted">${ev.fee}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button onclick="showToast('Edit mode opened for ${ev.title}.', 'info')" class="btn btn-sm btn-outline-secondary">Edit</button>
+              <button onclick="deleteEvent(${ev.id})" class="btn btn-sm btn-outline-danger">Delete</button>
+            </div>
+          </td>
+        </tr>`).join('');
+
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Events &amp; Activity</h2>
+          <p class="small text-muted mb-0">Create new club events and manage existing programmes.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 p-4 mb-4">
+          <h3 class="h6 fw-semibold mb-3">Add New Event</h3>
+          <form onsubmit="addEvent(event)" class="row g-2">
+            <div class="col-md-3"><input id="evTitle" type="text" class="form-control form-control-sm" placeholder="Event Title" required /></div>
+            <div class="col-md-2"><input id="evDate" type="date" class="form-control form-control-sm" required /></div>
+            <div class="col-md-3"><input id="evVenue" type="text" class="form-control form-control-sm" placeholder="Venue" required /></div>
+            <div class="col-md-2"><input id="evFee" type="text" class="form-control form-control-sm" placeholder="Fee (Free / RM 10)" required /></div>
+            <div class="col-md-2"><button type="submit" class="btn btn-umt btn-sm w-100">Add Event</button></div>
+          </form>
+        </div>
+        <div class="card border shadow-sm rounded-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr><th>Event Title</th><th>Date</th><th>Venue</th><th>Fee</th><th>Actions</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function addEvent(e) {
+      e.preventDefault();
+      state.events.push({
+        id: Date.now(),
+        title: document.getElementById('evTitle').value.trim(),
+        date: document.getElementById('evDate').value,
+        venue: document.getElementById('evVenue').value.trim(),
+        fee: document.getElementById('evFee').value.trim(),
+        status: 'Open'
+      });
+      renderActiveView();
+      showToast('Event added successfully.');
+    }
+
+    function deleteEvent(id) {
+      state.events = state.events.filter(e => e.id !== id);
+      renderActiveView();
+      showToast('Event removed.', 'info');
+    }
+
+    function renderPresidentPayments() {
+      const rows = state.payments.map(p => `
+        <tr>
+          <td class="fw-medium">${p.member}</td>
+          <td class="text-muted">${p.activity}</td>
+          <td class="fw-medium">${p.amount}</td>
+          <td class="text-umt text-decoration-underline">${p.receipt}</td>
+          <td>${statusBadge(p.status)}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button onclick="updatePaymentStatus(${p.id}, 'Verified')" class="btn btn-sm btn-umt">Verify</button>
+              <button onclick="updatePaymentStatus(${p.id}, 'Rejected')" class="btn btn-sm btn-outline-danger">Reject</button>
+            </div>
+          </td>
+        </tr>`).join('');
+
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Attendance &amp; Payment</h2>
+          <p class="small text-muted mb-0">Verify or reject uploaded programme fee receipts.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr><th>Member</th><th>Activity</th><th>Amount</th><th>Receipt</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function updatePaymentStatus(id, status) {
+      const p = state.payments.find(i => i.id === id);
+      if (!p) return;
+      p.status = status;
+      renderActiveView();
+      showToast(`Payment receipt for ${p.member} marked as ${status}.`);
+    }
+
+    function renderPresidentFeedback() {
+      const cards = state.feedbacks.map(f => `
+        <div class="card border shadow-sm rounded-3 p-4 mb-3">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+            <div>
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <strong class="small">${f.member}</strong>
+                <span class="text-muted">&bull;</span>
+                <span class="small text-umt fw-medium">${f.event}</span>
+                ${statusBadge(f.status)}
+              </div>
+              <p class="small text-muted mb-0">${f.comment}</p>
+            </div>
+            ${f.status === 'Pending'
+              ? `<button onclick="markFeedbackReviewed(${f.id})" class="btn btn-sm btn-umt text-nowrap">Mark Reviewed</button>`
+              : `<span class="small text-muted fw-medium">Reviewed</span>`}
+          </div>
+        </div>`).join('');
+
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Member Feedback</h2>
+          <p class="small text-muted mb-0">Review post-event feedback submitted by club members.</p>
+        </div>
+        ${cards}`;
+    }
+
+    function markFeedbackReviewed(id) {
+      const f = state.feedbacks.find(i => i.id === id);
+      if (!f) return;
+      f.status = 'Reviewed';
+      renderActiveView();
+      showToast('Feedback marked as reviewed.');
+    }
+
+    // ---------- Club Member Views ----------
+    function renderMemberDirectory(query = '') {
+      const filtered = state.directory.filter(m =>
+        m.name.toLowerCase().includes(query.toLowerCase()) ||
+        m.club.toLowerCase().includes(query.toLowerCase()) ||
+        m.position.toLowerCase().includes(query.toLowerCase())
+      );
+      const rows = filtered.length ? filtered.map(m => `
+        <tr>
+          <td class="fw-medium">${m.name}</td>
+          <td class="text-muted">${m.club}</td>
+          <td class="text-muted">${m.position}</td>
+          <td class="text-umt">${m.contact}</td>
+        </tr>`).join('') : `<tr><td colspan="4" class="text-center py-4 text-muted">No members found.</td></tr>`;
+
+      return `
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Member Directory</h2>
+            <p class="small text-muted mb-0">Browse committee members and fellow students in your club.</p>
+          </div>
+          <input type="text" class="form-control form-control-sm" style="max-width: 260px;" placeholder="Search member or position..." value="${query}" oninput="filterDirectory(this.value)" />
+        </div>
+        <div class="card border shadow-sm rounded-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr><th>Member</th><th>Club</th><th>Position</th><th>Contact</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function filterDirectory(q) {
+      document.getElementById('dashboardView').innerHTML = renderMemberDirectory(q);
+      const input = document.querySelector('#dashboardView input[type="text"]');
+      if (input) { input.focus(); input.setSelectionRange(q.length, q.length); }
+    }
+
+    function renderMemberActivities() {
+      const rows = state.memberActivities.map(act => `
+        <tr>
+          <td class="fw-medium">${act.activity}</td>
+          <td class="text-muted">${act.date}</td>
+          <td>${statusBadge(act.status)}</td>
+          <td>
+            ${act.status === 'Registered'
+              ? `<span class="small text-muted">Already Joined</span>`
+              : `<button onclick="joinActivity(${act.id})" class="btn btn-sm btn-umt">Join Activity</button>`}
+          </td>
+        </tr>`).join('');
+
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Activities</h2>
+          <p class="small text-muted mb-0">Explore upcoming club activities and register online.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr><th>Activity</th><th>Date</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function joinActivity(id) {
+      const act = state.memberActivities.find(a => a.id === id);
+      if (!act) return;
+      act.status = 'Registered';
+      renderActiveView();
+      showToast(`Registered for "${act.activity}".`);
+    }
+
+    function renderMemberPayments() {
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Payments</h2>
+          <p class="small text-muted mb-0">View your outstanding fee balance and upload your payment receipt.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 p-4" style="max-width: 560px;">
+          <div class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-umt-soft border border-umt mb-4">
+            <div>
+              <div class="small fw-semibold text-umt text-uppercase">Fee Balance</div>
+              <div class="h4 fw-bold mb-0">RM ${state.memberFeeBalance.toFixed(2)}</div>
+            </div>
+            ${statusBadge(state.memberFeeStatus)}
+          </div>
+          <form onsubmit="submitMemberPayment(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Upload Payment Receipt (PDF / JPG / PNG)</label>
+              <input id="receiptFile" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control" ${state.memberFeeBalance === 0 ? 'disabled' : 'required'} />
+            </div>
+            <button type="submit" class="btn btn-umt px-4" ${state.memberFeeBalance === 0 ? 'disabled' : ''}>Pay Now</button>
+          </form>
+        </div>`;
+    }
+
+    function submitMemberPayment(e) {
+      e.preventDefault();
+      state.memberFeeBalance = 0;
+      state.memberFeeStatus = 'Paid';
+      renderActiveView();
+      showToast('Payment receipt uploaded. Pending Club President verification.');
+    }
+
+    function renderMemberFeedback() {
+      return `
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">Feedback</h2>
+          <p class="small text-muted mb-0">Share your thoughts about an event you have attended.</p>
+        </div>
+        <div class="card border shadow-sm rounded-3 p-4" style="max-width: 560px;">
+          <form onsubmit="submitMemberFeedback(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Attended Event</label>
+              <select id="feedbackEvent" class="form-select" required>
+                <option value="">Select an event...</option>
+                <option value="Cybersecurity Intro Talk">Cybersecurity Intro Talk (14 Jan 2027)</option>
+                <option value="Web Design Workshop">Web Design Workshop (05 Feb 2027)</option>
+                <option value="UMT Tech Hackathon 2027">UMT Tech Hackathon 2027 (28 Jan 2027)</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-medium">Your Feedback</label>
+              <textarea id="feedbackText" rows="4" class="form-control" placeholder="Write your comments or suggestions here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-umt px-4">Submit Feedback</button>
+          </form>
+        </div>`;
+    }
+
+    function submitMemberFeedback(e) {
+      e.preventDefault();
+      const ev = document.getElementById('feedbackEvent').value;
+      const comment = document.getElementById('feedbackText').value.trim();
+      if (!ev || !comment) return;
+      state.feedbacks.unshift({ id: Date.now(), member: 'Current Student', event: ev, comment, status: 'Pending' });
+      e.target.reset();
+      showToast('Thank you! Your feedback has been submitted.');
+    }
+  </script>
+</body>
+</html>
