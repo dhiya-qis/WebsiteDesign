@@ -114,3 +114,10 @@ body {
   .table th,
   .table td { white-space: nowrap; font-size: 0.85rem; }
 }
+
+/* slide-out mobile sidebar width */
+.mobile-sidebar {
+  width: 260px !important;
+  max-width: 80vw;
+}
+
