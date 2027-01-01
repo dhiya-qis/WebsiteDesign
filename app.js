@@ -131,11 +131,14 @@ function showHomeView() {
   document.getElementById('dashboardView').classList.add('d-none');
   document.getElementById('topNavBar').classList.add('d-none');
   document.getElementById('roleBadgeContainer').classList.add('d-none');
-  document.getElementById('publicNavContainer').classList.remove('d-none', 'd-md-none');
+  document.getElementById('publicNavContainer').classList.remove('d-md-none');
   document.getElementById('publicNavContainer').classList.add('d-md-flex');
   document.getElementById('publicHamburgerBtn').classList.remove('d-none');
+
   document.getElementById('navHomeBtn').className = 'btn btn-sm btn-umt px-3';
   document.getElementById('navLoginBtn').className = 'btn btn-sm btn-light text-secondary px-3';
+  document.getElementById('mobHomeBtn').className = 'btn btn-umt text-start px-3';
+  document.getElementById('mobLoginBtn').className = 'btn btn-light text-secondary text-start px-3';
 }
 
 function showLoginView() {
@@ -144,11 +147,14 @@ function showLoginView() {
   document.getElementById('dashboardView').classList.add('d-none');
   document.getElementById('topNavBar').classList.add('d-none');
   document.getElementById('roleBadgeContainer').classList.add('d-none');
-  document.getElementById('publicNavContainer').classList.remove('d-none', 'd-md-none');
+  document.getElementById('publicNavContainer').classList.remove('d-md-none');
   document.getElementById('publicNavContainer').classList.add('d-md-flex');
   document.getElementById('publicHamburgerBtn').classList.remove('d-none');
+
   document.getElementById('navLoginBtn').className = 'btn btn-sm btn-umt px-3';
   document.getElementById('navHomeBtn').className = 'btn btn-sm btn-light text-secondary px-3';
+  document.getElementById('mobLoginBtn').className = 'btn btn-umt text-start px-3';
+  document.getElementById('mobHomeBtn').className = 'btn btn-light text-secondary text-start px-3';
 }
 
 function handleLoginSubmit(e) {
@@ -202,15 +208,25 @@ function switchTab(tabId) {
 }
 
 function renderNavTabs() {
-  const container = document.getElementById('navTabsContainer');
+  const desktopContainer = document.getElementById('navTabsContainer');
+  const mobileContainer = document.getElementById('mobileNavTabsContainer');
   const tabs = roleTabs[state.role] || [];
-  container.innerHTML = tabs
+
+  desktopContainer.innerHTML = tabs
     .map((tab) => {
-      const active = tab.id === state.activeTab;
-      const cls = active ? 'btn-umt' : 'btn-light text-secondary';
+      const cls = tab.id === state.activeTab ? 'btn-umt' : 'btn-light text-secondary';
       return `<button type="button" onclick="switchTab('${tab.id}')" class="btn btn-sm ${cls} text-nowrap px-3">${tab.label}</button>`;
     })
     .join('');
+
+  if (mobileContainer) {
+    mobileContainer.innerHTML = tabs
+      .map((tab) => {
+        const cls = tab.id === state.activeTab ? 'btn-umt' : 'btn-light text-secondary';
+        return `<button type="button" onclick="switchTab('${tab.id}')" class="btn ${cls} text-start px-3" data-bs-dismiss="offcanvas">${tab.label}</button>`;
+      })
+      .join('');
+  }
 }
 
 function renderActiveView() {
@@ -666,5 +682,3 @@ function submitMemberFeedback(e) {
   e.target.reset();
   showToast('Thank you! Your feedback has been submitted.');
 }
-
-
