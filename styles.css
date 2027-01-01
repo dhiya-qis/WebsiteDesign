@@ -1,0 +1,116 @@
+/* main steel blue theme (#2E5A88) */
+:root {
+  --umt: #2E5A88;
+  --umt-dark: #224466;
+  --umt-soft: #EEF4FA;
+  --umt-border: #D5E1EE;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #F5F7FA;
+  color: #1F2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-umt { background-color: var(--umt) !important; }
+.bg-umt-soft { background-color: var(--umt-soft) !important; }
+.text-umt { color: var(--umt) !important; }
+.border-umt { border-color: var(--umt-border) !important; }
+
+.btn-umt {
+  background-color: var(--umt);
+  border-color: var(--umt);
+  color: #fff;
+}
+
+.btn-umt:hover,
+.btn-umt:focus {
+  background-color: var(--umt-dark);
+  border-color: var(--umt-dark);
+  color: #fff;
+}
+
+.btn-outline-umt {
+  background-color: var(--umt-soft);
+  border-color: var(--umt-border);
+  color: var(--umt);
+}
+
+.btn-outline-umt:hover {
+  background-color: var(--umt);
+  border-color: var(--umt);
+  color: #fff;
+}
+
+.umt-header-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.login-row { min-height: 60vh; }
+.login-logo { width: 64px; height: 64px; object-fit: contain; }
+
+.quick-access-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.hero-carousel-img {
+  height: 360px;
+  object-fit: cover;
+}
+
+.carousel-caption-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.35), transparent);
+  padding: 2rem 1.75rem 1.5rem;
+  color: #fff;
+}
+
+.fade-in { animation: fadeIn 0.2s ease-in-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* tighten spacing on phones so tables don't feel cramped */
+@media (max-width: 576px) {
+  .hero-carousel-img { height: 190px; }
+
+  .carousel-caption-overlay {
+    position: static;
+    background: #1E3F60;
+    padding: 1rem 1rem 2.25rem;
+  }
+
+  .carousel-caption-overlay h2 { font-size: 1.05rem; }
+  .carousel-caption-overlay p { font-size: 0.8rem; line-height: 1.35; }
+
+  #umtHeroCarousel .carousel-control-prev,
+  #umtHeroCarousel .carousel-control-next { height: 190px; }
+
+  #umtHeroCarousel .carousel-indicators { margin-bottom: 0.5rem; }
+  header .h6 { font-size: 0.9rem; }
+  .umt-header-logo { width: 34px; height: 34px; }
+
+  #publicNavContainer .btn,
+  #topNavBar .btn {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .table-responsive { -webkit-overflow-scrolling: touch; }
+  .table th,
+  .table td { white-space: nowrap; font-size: 0.85rem; }
+}
