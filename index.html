@@ -16,7 +16,7 @@
 </head>
 <body>
 
-  <!-- top header + role menu -->
+  <!-- top header + slide-out mobile sidebars -->
   <header class="bg-white border-bottom sticky-top">
     <div class="container py-2">
       <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
@@ -34,35 +34,64 @@
           </span>
         </div>
 
-        <button id="publicHamburgerBtn" class="btn btn-outline-umt btn-sm d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavContainer" aria-controls="publicNavContainer" aria-expanded="false" aria-label="Toggle navigation">
+        <!-- mobile hamburger for public nav (opens side drawer) -->
+        <button id="publicHamburgerBtn" class="btn btn-outline-umt btn-sm d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#publicSidebar" aria-controls="publicSidebar" aria-label="Open menu">
           &#9776;
         </button>
 
-        <div id="publicNavContainer" class="collapse d-md-flex align-items-center gap-2 mt-2 mt-md-0">
-          <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2">
-            <button id="navHomeBtn" type="button" onclick="showHomeView()" class="btn btn-sm btn-umt px-3">Home</button>
-            <button id="navLoginBtn" type="button" onclick="showLoginView()" class="btn btn-sm btn-light text-secondary px-3">Login</button>
-          </div>
+        <!-- desktop public nav -->
+        <div id="publicNavContainer" class="d-none d-md-flex align-items-center gap-2">
+          <button id="navHomeBtn" type="button" onclick="showHomeView()" class="btn btn-sm btn-umt px-3">Home</button>
+          <button id="navLoginBtn" type="button" onclick="showLoginView()" class="btn btn-sm btn-light text-secondary px-3">Login</button>
         </div>
       </div>
     </div>
 
+    <!-- desktop role nav + mobile trigger -->
     <nav id="topNavBar" class="d-none bg-light border-top">
       <div class="container py-2">
         <div class="d-flex d-md-none align-items-center justify-content-between">
           <span class="small fw-semibold text-umt">Menu</span>
-          <button class="btn btn-outline-umt btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#roleMenuCollapse" aria-controls="roleMenuCollapse" aria-expanded="false" aria-label="Toggle role menu">
+          <button class="btn btn-outline-umt btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#roleSidebar" aria-controls="roleSidebar" aria-label="Open role menu">
             &#9776;
           </button>
         </div>
-        <div id="roleMenuCollapse" class="collapse d-md-flex align-items-md-center justify-content-md-between gap-2 mt-2 mt-md-0">
-          <div id="navTabsContainer" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-1 flex-nowrap"></div>
-          <button type="button" onclick="logout()" class="btn btn-sm btn-outline-danger text-nowrap px-3 ms-md-auto flex-shrink-0 mt-2 mt-md-0 align-self-start align-self-md-center">
+        <div class="d-none d-md-flex align-items-center justify-content-between gap-2">
+          <div id="navTabsContainer" class="d-flex align-items-center gap-1 flex-nowrap"></div>
+          <button type="button" onclick="logout()" class="btn btn-sm btn-outline-danger text-nowrap px-3 ms-auto flex-shrink-0">
             Logout
           </button>
         </div>
       </div>
     </nav>
+  </header>
+
+  <!-- mobile slide-out sidebar: public (Home / Login) -->
+  <div class="offcanvas offcanvas-end d-md-none mobile-sidebar" tabindex="-1" id="publicSidebar" aria-labelledby="publicSidebarLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title h6 fw-semibold text-umt mb-0" id="publicSidebarLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2">
+      <button id="mobHomeBtn" type="button" onclick="showHomeView()" class="btn btn-umt text-start px-3" data-bs-dismiss="offcanvas">Home</button>
+      <button id="mobLoginBtn" type="button" onclick="showLoginView()" class="btn btn-light text-secondary text-start px-3" data-bs-dismiss="offcanvas">Login</button>
+    </div>
+  </div>
+
+  <!-- mobile slide-out sidebar: logged-in roles -->
+  <div class="offcanvas offcanvas-end d-md-none mobile-sidebar" tabindex="-1" id="roleSidebar" aria-labelledby="roleSidebarLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title h6 fw-semibold text-umt mb-0" id="roleSidebarLabel">Navigation</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between gap-3">
+      <div id="mobileNavTabsContainer" class="d-flex flex-column gap-2"></div>
+      <button type="button" onclick="logout()" class="btn btn-outline-danger w-100" data-bs-dismiss="offcanvas">
+        Logout
+      </button>
+    </div>
+  </div>
+
   </header>
 
   <main class="container py-4 py-md-5 flex-grow-1">
